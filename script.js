@@ -55,9 +55,51 @@ let isMuted = false;
 function initAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (audioCtx.state === "suspended") {
     audioCtx.resume();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 }
 
@@ -130,32 +172,221 @@ window.addEventListener("keydown", (e) => {
 
   if (k === "r" && gameState === "playing") {
     loadLevel(currentLevelIndex);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "m") {
     toggleMute();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === " " && gameState === "playing") {
     e.preventDefault();
     attemptDash();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "e" && gameState === "playing") {
     interactPedestal();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "q" || k === "tab") {
     e.preventDefault();
     selectedNodeIndex = (selectedNodeIndex + 1) % orreryNodes.length;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "[" || k === "j") {
     moveSelectedNodeInDirection(-1, 0);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "]" || k === "l") {
     moveSelectedNodeInDirection(1, 0);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "u") {
     moveSelectedNodeInDirection(0, -1);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
   if (k === "n") {
     moveSelectedNodeInDirection(0, 1);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 });
 
@@ -172,14 +403,77 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   function addRailPoint(id, x, y) {
     if (!railGraph[id]) {
       railGraph[id] = { id, x, y, neighbors: [] };
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     return railGraph[id];
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function connectRailPoints(idA, idB) {
     if (!railGraph[idA] || !railGraph[idB]) return;
     if (!railGraph[idA].neighbors.includes(idB)) railGraph[idA].neighbors.push(idB);
     if (!railGraph[idB].neighbors.includes(idA)) railGraph[idB].neighbors.push(idA);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // Build circular rails (radii 140, 200, 265, 330)
@@ -188,10 +482,73 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     for (let i = 0; i < RAIL_SLOTS; i++) {
       const a = (i / RAIL_SLOTS) * Math.PI * 2;
       addRailPoint(`c_${r}_${i}`, W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     for (let i = 0; i < RAIL_SLOTS; i++) {
       const next = (i + 1) % RAIL_SLOTS;
       connectRailPoints(`c_${r}_${i}`, `c_${r}_${next}`);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   });
 
@@ -200,6 +557,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   addRailPoint("center", W / 2, H / 2);
   for (let i = 0; i < equatorIds.length - 1; i++) {
     connectRailPoints(equatorIds[i], equatorIds[i + 1]);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // Build upper & lower horizontal rails (y = H/2 - 140, y = H/2 + 140)
@@ -218,6 +596,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   function createChargedNode(posId, charge, color, symbol) {
     const pt = railGraph[posId];
     return { posId, x: pt.x, y: pt.y, targetX: pt.x, targetY: pt.y, r: 12, charge, color, symbol };
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   const orreryNodes = [
@@ -233,21 +632,193 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   let draggedNode = null;
   let warningMessage = "";
   let warningTimer = 0;
+  let isSynced = false;
+  let syncBannerTimer = 0;
+
+  const syncTargets = [
+    { posId: "c_140_0", charge: "BLUE", color: "#38bdf8" },
+    { posId: "c_200_6", charge: "RED", color: "#ff4d6d" },
+    { posId: "c_265_9", charge: "YELLOW", color: "#facc15" }
+  ];
+
+  function checkSynchronization() {
+    const nowSynced = syncTargets.every((target) =>
+      orreryNodes.some((n) => n.posId === target.posId && n.charge === target.charge)
+    );
+    if (nowSynced && !isSynced) {
+      isSynced = true;
+      syncBannerTimer = 2.8;
+      playChime(880, 0.45);
+      for (const t of syncTargets) {
+        const pt = railGraph[t.posId];
+        spawnParticles(pt.x, pt.y, t.color, 14);
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else if (!nowSynced) {
+      isSynced = false;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
   function showWarning(msg) {
     warningMessage = msg;
     warningTimer = 2.0;
     playErrorSound();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function getRailGroup(posId) {
     if (posId.startsWith("c_")) {
       const parts = posId.split("_");
       return `c_${parts[1]}`;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     if (posId.startsWith("h_top")) return "h_top";
     if (posId.startsWith("h_bot")) return "h_bot";
     return posId;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function canMoveNodeTo(movingNode, targetPosId) {
@@ -256,8 +827,50 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (other.posId === targetPosId) {
         showWarning("COLLISION: Rail position is already occupied!");
         return false;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     const targetRail = getRailGroup(targetPosId);
     for (const other of orreryNodes) {
@@ -265,10 +878,73 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (other.charge === movingNode.charge && getRailGroup(other.posId) === targetRail) {
         showWarning(`INVALID: Two ${movingNode.charge} nodes cannot share the same rail!`);
         return false;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     return true;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function moveSelectedNodeInDirection(dx, dy) {
@@ -285,12 +961,97 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (dot > bestScore) {
         bestScore = dot;
         bestId = nId;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
     if (bestId && canMoveNodeTo(node, bestId)) {
       node.posId = bestId;
       node.targetX = railGraph[bestId].x;
       node.targetY = railGraph[bestId].y;
+      checkSynchronization();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -299,7 +1060,49 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     return {
       x: ((e.clientX - rect.left) / rect.width) * W,
       y: ((e.clientY - rect.top) / rect.height) * H
-    };
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  };
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   canvas.addEventListener("mousedown", (e) => {
@@ -310,9 +1113,72 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
           draggedNode = node;
           selectedNodeIndex = i;
           break;
-        }
-      }
-    });
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
 
   canvas.addEventListener("mousemove", (e) => {
     if (!draggedNode) return;
@@ -327,18 +1193,124 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (d < bestDist) {
         bestDist = d;
         bestId = nId;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     if (bestId !== draggedNode.posId && canMoveNodeTo(draggedNode, bestId)) {
       draggedNode.posId = bestId;
       draggedNode.targetX = railGraph[bestId].x;
       draggedNode.targetY = railGraph[bestId].y;
+      checkSynchronization();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   });
 
   window.addEventListener("mouseup", () => {
     draggedNode = null;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   });
 
   // ============================================================
@@ -361,6 +1333,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     r: Math.random() * 1.6 + 0.4,
     alpha: Math.random() * 0.6 + 0.2,
     speed: Math.random() * 0.3 + 0.1
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }));
 
   // Player
@@ -376,6 +1369,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     dashDirX: 1,
     dashDirY: 0,
     invulnTimer: 0
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   };
 
   // Level Data Structures
@@ -427,9 +1441,51 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
             { x: 560, y: 120 },
             { x: 560, y: 120 }
           ]
-        }
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
       ]
-    },
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  },
     {
       name: "Solar Pendulum",
       bpm: 108,
@@ -473,9 +1529,51 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
             { x: 220, y: 240 },
             { x: 160, y: 240 }
           ]
-        }
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
       ]
-    },
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  },
     {
       name: "Twin Orbits",
       bpm: 112,
@@ -508,7 +1606,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         { x1: 620, y1: 440, x2: 280, y2: 440, speed: 120, t: 0, dir: 1, r: 12 }
       ],
       pedestals: []
-    },
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  },
     {
       name: "The Grand Orrery",
       bpm: 120,
@@ -549,7 +1668,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       pedestals: [
         { x: 90, y: 300, r: 15, label: "SLOW" }
       ]
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
   ];
 
   // ============================================================
@@ -561,6 +1701,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     currentLevelIndex = 0;
     loadLevel(0);
     gameState = "playing";
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function nextLevel() {
@@ -570,9 +1731,72 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       gameState = "victory";
       overlayVictory.classList.add("active");
       playChime(880, 0.5);
-    } else {
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else {
       loadLevel(currentLevelIndex);
       gameState = "playing";
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -603,6 +1827,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     levelBadge.textContent = `LEVEL ${idx + 1}`;
     levelTitleEl.textContent = level.name;
     updateHud();
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function updateHud() {
@@ -611,7 +1856,49 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     beatDots.forEach((dot, i) => {
       dot.classList.toggle("active", i === beatPhase);
       dot.classList.toggle("accent", i === 0);
-    });
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // ============================================================
@@ -629,11 +1916,53 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     if (dx === 0 && dy === 0) {
       dx = player.dashDirX;
       dy = player.dashDirY;
-    } else {
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else {
       const len = Math.hypot(dx, dy);
       dx /= len;
       dy /= len;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     player.dashDirX = dx;
     player.dashDirY = dy;
@@ -643,6 +1972,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
 
     spawnParticles(player.x, player.y, "#5ce1e6", 10);
     playChime(520, 0.12);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function interactPedestal() {
@@ -656,7 +2006,70 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         playChime(440, 0.3);
         updateHud();
         break;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -673,7 +2086,70 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         maxLife: 0.7,
         color,
         r: Math.random() * 3 + 1.5
-      });
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -682,23 +2158,170 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   // ============================================================
   function pointInRect(px, py, r) {
     return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function isOnSolidGround(px, py) {
     for (const p of level.platforms) {
       if (pointInRect(px, py, p)) return true;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     if (level.movingPlatforms) {
       for (const mp of level.movingPlatforms) {
         if (pointInRect(px, py, mp)) return true;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
     for (const b of level.bridges) {
       if (b.activeBeats.includes(beatPhase) && pointInRect(px, py, b)) {
         return true;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
     return false;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function distToSegment(px, py, x1, y1, x2, y2) {
@@ -707,12 +2330,54 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
     t = Math.max(0, Math.min(1, t));
     return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   function killPlayer() {
     playErrorSound();
     spawnParticles(player.x, player.y, "#ff4d6d", 18);
     loadLevel(currentLevelIndex);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // ============================================================
@@ -725,19 +2390,127 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (s.y > H) {
         s.y = 0;
         s.x = Math.random() * W;
-      }
-    }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
 
-    // Warning timer
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+
+    // Warning & sync timers
   if (warningTimer > 0) {
     warningTimer -= dt;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+  if (syncBannerTimer > 0) {
+    syncBannerTimer -= dt;
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // Smoothly interpolate movable orrery nodes along connected rail positions
     for (const node of orreryNodes) {
       node.x += (node.targetX - node.x) * Math.min(1, dt * 14);
       node.y += (node.targetY - node.y) * Math.min(1, dt * 14);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // Update particles
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -746,7 +2519,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       p.y += p.vy * dt;
       p.life -= dt;
       if (p.life <= 0) particles.splice(i, 1);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     if (gameState !== "playing") return;
 
@@ -756,8 +2550,50 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (tempoSlowTimer <= 0) {
         bpm = baseBpm;
         updateHud();
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Metronome Beat
     const beatInterval = 60 / bpm;
@@ -771,7 +2607,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       beatPulse = 1.0;
       playTick(beatPhase === 0);
       updateHud();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // Update moving platforms according to the metronome beat
     if (level.movingPlatforms) {
@@ -786,9 +2643,72 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         if (pointInRect(player.x, player.y, mp)) {
           player.x += mp.x - prevX;
           player.y += mp.y - prevY;
-        }
-      }
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Player timers
     if (player.dashCooldown > 0) player.dashCooldown -= dt;
@@ -800,7 +2720,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       const dashSpeed = 560;
       player.x += player.dashDirX * dashSpeed * dt;
       player.y += player.dashDirY * dashSpeed * dt;
-    } else {
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else {
       let dx = 0;
       let dy = 0;
       if (keys["w"] || keys["arrowup"]) dy -= 1;
@@ -814,11 +2755,53 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         dy /= len;
         player.dashDirX = dx;
         player.dashDirY = dy;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
       player.x += dx * player.speed * dt;
       player.y += dy * player.speed * dt;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // Keep in bounds
     player.x = Math.max(player.r, Math.min(W - player.r, player.x));
@@ -828,7 +2811,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     if (player.invulnTimer <= 0 && !isOnSolidGround(player.x, player.y)) {
       killPlayer();
       return;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // Collect Starlight Cores
     for (const core of level.cores) {
@@ -840,9 +2844,72 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
           spawnParticles(core.x, core.y, "#5ce1e6", 14);
           playChime(740 + collectedCores * 80, 0.25);
           updateHud();
-        }
-      }
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Check Solar Beams
     if (player.invulnTimer <= 0) {
@@ -852,10 +2919,94 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
           if (d < player.r + 6) {
             killPlayer();
             return;
-          }
-        }
-      }
+            // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Update & Check Sentinels
     for (const s of level.sentinels) {
@@ -865,18 +3016,102 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       if (s.t >= 1) {
         s.t = 1;
         s.dir = -1;
-      } else if (s.t <= 0) {
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else if (s.t <= 0) {
         s.t = 0;
         s.dir = 1;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
       const sx = s.x1 + (s.x2 - s.x1) * s.t;
       const sy = s.y1 + (s.y2 - s.y1) * s.t;
 
       if (player.invulnTimer <= 0 && Math.hypot(player.x - sx, player.y - sy) < player.r + s.r) {
         killPlayer();
         return;
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Check Portal Exit
     if (collectedCores >= totalCores) {
@@ -886,7 +3121,70 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         levelCompleteMsg.textContent = level.msg;
         overlayLevel.classList.add("active");
         playChime(880, 0.4);
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -904,7 +3202,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // 2. Circular Celestial Orrery (Concentric Brass Rails, Planetary Rings & Central Clock)
     const nowMs = performance.now();
@@ -948,9 +3267,72 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
           ctx.moveTo(Math.cos(a) * (radius - 4), Math.sin(a) * (radius - 4));
           ctx.lineTo(Math.cos(a) * (radius + 4), Math.sin(a) * (radius + 4));
           ctx.stroke();
-        }
-      }
-    });
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
 
     // Central Clock Mechanism (Rotating Brass Gear + Hands)
     ctx.save();
@@ -967,7 +3349,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       const r = i % 2 === 0 ? outerR : innerR;
       if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
       else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -1039,9 +3442,90 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         ctx.beginPath();
         ctx.ellipse(0, 0, p.size * 2.0, p.size * 0.65, 0.4, 0, Math.PI * 2);
         ctx.stroke();
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
       ctx.restore();
-    });
+    }
+  }
+      ctx.restore();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
+
+    // Target Sync Sockets on Rails
+    for (const t of syncTargets) {
+      const pt = railGraph[t.posId];
+      const tx = pt.x - W / 2;
+      const ty = pt.y - H / 2;
+      const matched = orreryNodes.some((n) => n.posId === t.posId && n.charge === t.charge);
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.strokeStyle = t.color;
+      ctx.lineWidth = matched ? 2.5 : 1.5;
+      ctx.setLineDash(matched ? [] : [4, 4]);
+      ctx.beginPath();
+      ctx.arc(0, 0, 17, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // Movable Charged Nodes on Connected Rails
     orreryNodes.forEach((node, idx) => {
@@ -1060,7 +3544,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         ctx.arc(0, 0, node.r + 5, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
       // Outer charge glow
       ctx.fillStyle = node.color;
@@ -1088,7 +3593,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.font = "bold 9px sans-serif";
       ctx.fillText(node.charge, 0, -node.r - 7);
       ctx.restore();
-    });
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  });
     ctx.restore();
 
     if (!level) return;
@@ -1100,18 +3626,108 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.lineWidth = 2;
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.strokeRect(p.x, p.y, p.w, p.h);
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // 3b. Rhythmic Moving Platforms
     if (level.movingPlatforms) {
       for (const mp of level.movingPlatforms) {
-        ctx.fillStyle = "rgba(212, 168, 83, 0.16)";
-        ctx.strokeStyle = "#d4a853";
+        ctx.save();
+        ctx.fillStyle = isSynced ? "rgba(92, 225, 230, 0.24)" : "rgba(212, 168, 83, 0.16)";
+        ctx.strokeStyle = isSynced ? "#5ce1e6" : "#d4a853";
         ctx.lineWidth = 2;
+        if (isSynced) {
+          ctx.shadowColor = "#5ce1e6";
+          ctx.shadowBlur = 12;
+          // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
         ctx.fillRect(mp.x, mp.y, mp.w, mp.h);
         ctx.strokeRect(mp.x, mp.y, mp.w, mp.h);
-      }
+        ctx.restore();
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // 4. Beat-Synced Bridges
     for (const b of level.bridges) {
@@ -1122,13 +3738,76 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         ctx.lineWidth = 2;
         ctx.fillRect(b.x, b.y, b.w, b.h);
         ctx.strokeRect(b.x, b.y, b.w, b.h);
-      } else {
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else {
         ctx.strokeStyle = "rgba(92, 225, 230, 0.2)";
         ctx.setLineDash([5, 5]);
         ctx.strokeRect(b.x, b.y, b.w, b.h);
         ctx.setLineDash([]);
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // 5. Tempo Pedestals
     for (const ped of level.pedestals) {
@@ -1146,7 +3825,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.textAlign = "center";
       ctx.fillText("E", ped.x, ped.y + 4);
       ctx.restore();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // 6. Solar Beams
     for (const beam of level.beams) {
@@ -1162,7 +3862,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         ctx.lineTo(beam.x2, beam.y2);
         ctx.stroke();
         ctx.shadowBlur = 0;
-      } else if (warning) {
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  } else if (warning) {
         ctx.strokeStyle = "rgba(255, 77, 109, 0.35)";
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 6]);
@@ -1171,8 +3892,50 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         ctx.lineTo(beam.x2, beam.y2);
         ctx.stroke();
         ctx.setLineDash([]);
-      }
+        // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
 
     // 7. Starlight Cores
     for (const core of level.cores) {
@@ -1192,7 +3955,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.closePath();
       ctx.fill();
       ctx.restore();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // 8. Portal Exit
     const portalOpen = collectedCores >= totalCores;
@@ -1203,7 +3987,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     if (portalOpen) {
       ctx.shadowColor = "#d4a853";
       ctx.shadowBlur = 18;
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     ctx.beginPath();
     ctx.arc(0, 0, level.portal.r, 0, Math.PI * 2);
     ctx.stroke();
@@ -1211,7 +4016,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     if (portalOpen) {
       ctx.fillStyle = "rgba(212, 168, 83, 0.25)";
       ctx.fill();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     ctx.restore();
 
     // 9. Clockwork Sentinels
@@ -1225,7 +4051,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
 
     // 10. Player
     ctx.save();
@@ -1248,7 +4095,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
+  }
     ctx.globalAlpha = 1;
 
     // 12. Invalid Movement Warning Banner
@@ -1271,6 +4139,48 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.textBaseline = "middle";
       ctx.fillText(warningMessage, W / 2, by + bh / 2);
       ctx.restore();
+      // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
+  }
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
     }
   }
 
@@ -1285,6 +4195,27 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     update(dt);
     draw();
     requestAnimationFrame(loop);
+    // 13. Synchronization Success Banner
+    if (syncBannerTimer > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, syncBannerTimer * 1.5);
+      ctx.fillStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 1.5;
+      const bw = 380;
+      const bh = 36;
+      const bx = (W - bw) / 2;
+      const by = 60;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#5ce1e6";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✦ TEMPO SYNCHRONIZED! Platforms Aligned ✦", W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   requestAnimationFrame(loop);
