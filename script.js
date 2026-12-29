@@ -141,6 +141,18 @@ window.addEventListener("keydown", (e) => {
   if (k === "e" && gameState === "playing") {
     interactPedestal();
   }
+  if (k === "q" || k === "tab") {
+    e.preventDefault();
+    selectedNodeIndex = (selectedNodeIndex + 1) % orreryNodes.length;
+  }
+  if (k === "[" || k === "j") {
+    const node = orreryNodes[selectedNodeIndex];
+    node.targetAngle = snapToValidSlot(node.targetAngle - (Math.PI * 2) / RAIL_SLOTS);
+  }
+  if (k === "]" || k === "l") {
+    const node = orreryNodes[selectedNodeIndex];
+    node.targetAngle = snapToValidSlot(node.targetAngle + (Math.PI * 2) / RAIL_SLOTS);
+  }
 });
 
 window.addEventListener("keyup", (e) => {
@@ -148,17 +160,25 @@ window.addEventListener("keyup", (e) => {
 });
 
 // ============================================================
-// Movable Charged Orrery Nodes (Mouse Drag on Rails)
+// Movable Charged Orrery Nodes (Mouse Drag + Keyboard on Rails)
 // ============================================================
+const RAIL_SLOTS = 12; // Valid discrete positions per rail
+
+function snapToValidSlot(angle) {
+  const step = (Math.PI * 2) / RAIL_SLOTS;
+  return Math.round(angle / step) * step;
+}
+
 const orreryNodes = [
-  { railRadius: 140, angle: 0.4, r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
-  { railRadius: 200, angle: 2.2, r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
-  { railRadius: 265, angle: 4.1, r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" },
-  { railRadius: 140, angle: 3.5, r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
-  { railRadius: 265, angle: 1.0, r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
-  { railRadius: 330, angle: 5.2, r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" }
+  { railRadius: 140, angle: snapToValidSlot(0.4), targetAngle: snapToValidSlot(0.4), r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
+  { railRadius: 200, angle: snapToValidSlot(2.2), targetAngle: snapToValidSlot(2.2), r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
+  { railRadius: 265, angle: snapToValidSlot(4.1), targetAngle: snapToValidSlot(4.1), r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" },
+  { railRadius: 140, angle: snapToValidSlot(3.5), targetAngle: snapToValidSlot(3.5), r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
+  { railRadius: 265, angle: snapToValidSlot(1.0), targetAngle: snapToValidSlot(1.0), r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
+  { railRadius: 330, angle: snapToValidSlot(5.2), targetAngle: snapToValidSlot(5.2), r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" }
 ];
 
+let selectedNodeIndex = 0;
 let draggedNode = null;
 
 function getCanvasCoords(e) {
@@ -171,11 +191,13 @@ function getCanvasCoords(e) {
 
 canvas.addEventListener("mousedown", (e) => {
   const pos = getCanvasCoords(e);
-  for (const node of orreryNodes) {
+  for (let i = 0; i < orreryNodes.length; i++) {
+    const node = orreryNodes[i];
     const nx = W / 2 + Math.cos(node.angle) * node.railRadius;
     const ny = H / 2 + Math.sin(node.angle) * node.railRadius;
     if (Math.hypot(pos.x - nx, pos.y - ny) <= node.r + 8) {
       draggedNode = node;
+      selectedNodeIndex = i;
       break;
     }
   }
@@ -184,7 +206,8 @@ canvas.addEventListener("mousedown", (e) => {
 canvas.addEventListener("mousemove", (e) => {
   if (!draggedNode) return;
   const pos = getCanvasCoords(e);
-  draggedNode.angle = Math.atan2(pos.y - H / 2, pos.x - W / 2);
+  const rawAngle = Math.atan2(pos.y - H / 2, pos.x - W / 2);
+  draggedNode.targetAngle = snapToValidSlot(rawAngle);
 });
 
 window.addEventListener("mouseup", () => {
@@ -549,6 +572,14 @@ function update(dt) {
     }
   }
 
+  // Smoothly interpolate movable orrery nodes along their rails
+  for (const node of orreryNodes) {
+    let diff = node.targetAngle - node.angle;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    node.angle += diff * Math.min(1, dt * 14);
+  }
+
   // Update particles
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
@@ -806,12 +837,23 @@ function draw() {
   });
 
   // Movable Charged Nodes on Orrery Rails
-  for (const node of orreryNodes) {
+  orreryNodes.forEach((node, idx) => {
     const nx = Math.cos(node.angle) * node.railRadius;
     const ny = Math.sin(node.angle) * node.railRadius;
 
     ctx.save();
     ctx.translate(nx, ny);
+
+    // Selection ring for keyboard-selected node
+    if (idx === selectedNodeIndex) {
+      ctx.strokeStyle = "#d4a853";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.arc(0, 0, node.r + 5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
 
     // Outer charge glow
     ctx.fillStyle = node.color;
@@ -839,7 +881,7 @@ function draw() {
     ctx.font = "bold 9px sans-serif";
     ctx.fillText(node.charge, 0, -node.r - 7);
     ctx.restore();
-  }
+  });
   ctx.restore();
 
   if (!level) return;
