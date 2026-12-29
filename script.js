@@ -927,26 +927,41 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     ctx.stroke();
     ctx.restore();
 
-    // Clock hands
-    const secAngle = (nowMs * 0.001) * ((Math.PI * 2) / 60) - Math.PI / 2;
-    const minAngle = (nowMs * 0.0001) - Math.PI / 2;
-    ctx.strokeStyle = "rgba(212, 168, 83, 0.55)";
+    // Beat-Synced Metronome Pendulum & 4-Beat Clock Hand
+    const beatInterval = 60 / bpm;
+    const beatProgress = Math.min(1, beatTimer / beatInterval);
+    const pendulumAngle = Math.sin((beatCount + beatProgress) * Math.PI) * 0.55;
+
+    // Swinging Brass Pendulum (hangs from center)
+    ctx.save();
+    ctx.rotate(pendulumAngle);
+    ctx.strokeStyle = "rgba(212, 168, 83, 0.7)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(minAngle) * 26, Math.sin(minAngle) * 26);
+    ctx.lineTo(0, 68);
     ctx.stroke();
 
-    ctx.strokeStyle = "rgba(255, 184, 77, 0.7)";
-    ctx.lineWidth = 1.2;
+    ctx.fillStyle = beatPhase === 0 ? "#5ce1e6" : "#d4a853";
+    ctx.shadowColor = beatPhase === 0 ? "#5ce1e6" : "#d4a853";
+    ctx.shadowBlur = 10 + beatPulse * 10;
+    ctx.beginPath();
+    ctx.arc(0, 68, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 4-Beat Clock Hand (points to 12, 3, 6, 9 o'clock per beat)
+    const beatHandAngle = (beatPhase * (Math.PI / 2)) - Math.PI / 2;
+    ctx.strokeStyle = beatPhase === 0 ? "#5ce1e6" : "rgba(255, 184, 77, 0.85)";
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(Math.cos(secAngle) * 36, Math.sin(secAngle) * 36);
+    ctx.lineTo(Math.cos(beatHandAngle) * 34, Math.sin(beatHandAngle) * 34);
     ctx.stroke();
 
     ctx.fillStyle = "#d4a853";
     ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+    ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
     ctx.fill();
 
     // Orbiting Planets & Planetary Rings
