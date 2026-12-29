@@ -12,6 +12,7 @@ const H = canvas.height; // 600
 const levelBadge = document.getElementById("level-badge");
 const levelTitleEl = document.getElementById("level-title");
 const tempoLabel = document.getElementById("tempo-label");
+const scoreText = document.getElementById("score-text");
 const coresText = document.getElementById("cores-text");
 const beatDots = Array.from(document.querySelectorAll(".beat-dot"));
 const btnRestart = document.getElementById("btn-restart");
@@ -662,6 +663,8 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       isSynced = true;
       isSynced = true;
       syncBannerTimer = 2.8;
+      score += 250; // Synchronization accuracy bonus
+      updateHud();
       playChime(880, 0.45);
       for (const t of syncTargets) {
         const pt = railGraph[t.posId];
@@ -2609,6 +2612,8 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
 
     if (gameState !== "playing") return;
 
+    levelTime += dt;
+
     // Tempo slow timer
     if (tempoSlowTimer > 0) {
       tempoSlowTimer -= dt;
@@ -3190,6 +3195,9 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     if (collectedCores >= totalCores && isSynced) {
       const dPortal = Math.hypot(player.x - level.portal.x, player.y - level.portal.y);
       if (dPortal < player.r + level.portal.r) {
+        const timeBonus = Math.max(0, Math.round(500 - levelTime * 5));
+        score += timeBonus;
+        updateHud();
         gameState = "levelComplete";
         levelCompleteMsg.textContent = level.msg;
         overlayLevel.classList.add("active");
