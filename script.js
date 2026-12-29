@@ -231,6 +231,45 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
 
   let selectedNodeIndex = 0;
   let draggedNode = null;
+  let warningMessage = "";
+  let warningTimer = 0;
+
+  function showWarning(msg) {
+    warningMessage = msg;
+    warningTimer = 2.0;
+    playErrorSound();
+  }
+
+  function getRailGroup(posId) {
+    if (posId.startsWith("c_")) {
+      const parts = posId.split("_");
+      return `c_${parts[1]}`;
+    }
+    if (posId.startsWith("h_top")) return "h_top";
+    if (posId.startsWith("h_bot")) return "h_bot";
+    return posId;
+  }
+
+  function canMoveNodeTo(movingNode, targetPosId) {
+    for (const other of orreryNodes) {
+      if (other === movingNode) continue;
+      if (other.posId === targetPosId) {
+        showWarning("COLLISION: Rail position is already occupied!");
+        return false;
+      }
+    }
+
+    const targetRail = getRailGroup(targetPosId);
+    for (const other of orreryNodes) {
+      if (other === movingNode) continue;
+      if (other.charge === movingNode.charge && getRailGroup(other.posId) === targetRail) {
+        showWarning(`INVALID: Two ${movingNode.charge} nodes cannot share the same rail!`);
+        return false;
+      }
+    }
+
+    return true;
+  }
 
   function moveSelectedNodeInDirection(dx, dy) {
     const node = orreryNodes[selectedNodeIndex];
@@ -248,7 +287,7 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
         bestId = nId;
       }
     }
-    if (bestId) {
+    if (bestId && canMoveNodeTo(node, bestId)) {
       node.posId = bestId;
       node.targetX = railGraph[bestId].x;
       node.targetY = railGraph[bestId].y;
@@ -291,7 +330,7 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       }
     }
 
-    if (bestId !== draggedNode.posId) {
+    if (bestId !== draggedNode.posId && canMoveNodeTo(draggedNode, bestId)) {
       draggedNode.posId = bestId;
       draggedNode.targetX = railGraph[bestId].x;
       draggedNode.targetY = railGraph[bestId].y;
@@ -660,7 +699,12 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       }
     }
 
-    // Smoothly interpolate movable orrery nodes along connected rail positions
+    // Warning timer
+  if (warningTimer > 0) {
+    warningTimer -= dt;
+  }
+
+  // Smoothly interpolate movable orrery nodes along connected rail positions
     for (const node of orreryNodes) {
       node.x += (node.targetX - node.x) * Math.min(1, dt * 14);
       node.y += (node.targetY - node.y) * Math.min(1, dt * 14);
@@ -1134,6 +1178,28 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+
+    // 12. Invalid Movement Warning Banner
+    if (warningTimer > 0 && warningMessage) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, warningTimer * 1.5);
+      ctx.fillStyle = "rgba(255, 77, 109, 0.2)";
+      ctx.strokeStyle = "#ff4d6d";
+      ctx.lineWidth = 1.5;
+      const bw = 440;
+      const bh = 34;
+      const bx = (W - bw) / 2;
+      const by = 18;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.fillStyle = "#ff4d6d";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(warningMessage, W / 2, by + bh / 2);
+      ctx.restore();
+    }
   }
 
   // ============================================================
