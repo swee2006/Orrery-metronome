@@ -655,25 +655,89 @@ function draw() {
     ctx.fill();
   }
 
-  // 2. Celestial Planets & Golden Brass Orrery Rings
-  const time = performance.now() * 0.0003;
+  // 2. Circular Celestial Orrery (Concentric Brass Rails, Planetary Rings & Central Clock)
+  const nowMs = performance.now();
+  const time = nowMs * 0.00035;
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.strokeStyle = `rgba(212, 168, 83, ${0.12 + beatPulse * 0.08})`;
-  ctx.lineWidth = 1.5;
 
+  // Concentric brass rails
+  const rails = [85, 140, 200, 265, 330];
+  rails.forEach((radius, idx) => {
+    ctx.strokeStyle = `rgba(212, 168, 83, ${0.16 + beatPulse * 0.08})`;
+    ctx.lineWidth = idx % 2 === 0 ? 1.8 : 1.1;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Subtle brass degree tick marks on outer rails
+    if (idx >= 2) {
+      const ticks = 24;
+      ctx.strokeStyle = "rgba(212, 168, 83, 0.14)";
+      ctx.lineWidth = 1;
+      for (let t = 0; t < ticks; t++) {
+        const a = (t / ticks) * Math.PI * 2 + time * (idx % 2 === 0 ? 0.15 : -0.1);
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (radius - 4), Math.sin(a) * (radius - 4));
+        ctx.lineTo(Math.cos(a) * (radius + 4), Math.sin(a) * (radius + 4));
+        ctx.stroke();
+      }
+    }
+  });
+
+  // Central Clock Mechanism (Rotating Brass Gear + Hands)
+  ctx.save();
+  ctx.rotate(time * 0.8);
+  ctx.strokeStyle = "rgba(212, 168, 83, 0.35)";
+  ctx.fillStyle = "rgba(212, 168, 83, 0.08)";
+  ctx.lineWidth = 1.6;
+  const gearTeeth = 12;
+  const innerR = 32;
+  const outerR = 42;
+  ctx.beginPath();
+  for (let i = 0; i < gearTeeth * 2; i++) {
+    const a = (i / (gearTeeth * 2)) * Math.PI * 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Clock hands
+  const secAngle = (nowMs * 0.001) * ((Math.PI * 2) / 60) - Math.PI / 2;
+  const minAngle = (nowMs * 0.0001) - Math.PI / 2;
+  ctx.strokeStyle = "rgba(212, 168, 83, 0.55)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(Math.cos(minAngle) * 26, Math.sin(minAngle) * 26);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(255, 184, 77, 0.7)";
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(Math.cos(secAngle) * 36, Math.sin(secAngle) * 36);
+  ctx.stroke();
+
+  ctx.fillStyle = "#d4a853";
+  ctx.beginPath();
+  ctx.arc(0, 0, 4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Orbiting Planets & Planetary Rings
   const planets = [
     { radius: 140, size: 7, color: "#5ce1e6", ring: false, speed: 1.0 },
-    { radius: 230, size: 11, color: "#d4a853", ring: true, speed: -0.7 },
-    { radius: 330, size: 9, color: "#ffb84d", ring: false, speed: 0.45 }
+    { radius: 200, size: 10, color: "#d4a853", ring: true, speed: -0.75 },
+    { radius: 265, size: 8, color: "#ffb84d", ring: false, speed: 0.5 },
+    { radius: 330, size: 12, color: "#d4a853", ring: true, speed: -0.35 }
   ];
 
   planets.forEach((p, idx) => {
-    ctx.beginPath();
-    ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
-    ctx.stroke();
-
-    const angle = time * p.speed + idx * 2.1;
+    const angle = time * p.speed + idx * 1.7;
     const px = Math.cos(angle) * p.radius;
     const py = Math.sin(angle) * p.radius;
 
@@ -682,7 +746,7 @@ function draw() {
     ctx.fillStyle = p.color;
     ctx.shadowColor = p.color;
     ctx.shadowBlur = 12;
-    ctx.globalAlpha = 0.45;
+    ctx.globalAlpha = 0.5;
     ctx.beginPath();
     ctx.arc(0, 0, p.size, 0, Math.PI * 2);
     ctx.fill();
@@ -691,7 +755,7 @@ function draw() {
       ctx.strokeStyle = "#d4a853";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.ellipse(0, 0, p.size * 1.9, p.size * 0.65, 0.4, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, p.size * 2.0, p.size * 0.65, 0.4, 0, Math.PI * 2);
       ctx.stroke();
     }
     ctx.restore();
