@@ -476,8 +476,8 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
-  // Build circular rails (radii 140, 200, 265, 330)
-  const circularRadii = [140, 200, 265, 330];
+  // Build circular rails (radii 85, 140, 200, 265, 330)
+  const circularRadii = [85, 140, 200, 265, 330];
   circularRadii.forEach((r) => {
     for (let i = 0; i < RAIL_SLOTS; i++) {
       const a = (i / RAIL_SLOTS) * Math.PI * 2;
@@ -553,7 +553,7 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   });
 
   // Build horizontal equator rail (y = H/2) connecting left-to-right across all circular rails
-  const equatorIds = ["c_330_6", "c_265_6", "c_200_6", "c_140_6", "center", "c_140_0", "c_200_0", "c_265_0", "c_330_0"];
+  const equatorIds = ["c_330_6", "c_265_6", "c_200_6", "c_140_6", "c_85_6", "center", "c_85_0", "c_140_0", "c_200_0", "c_265_0", "c_330_0"];
   addRailPoint("center", W / 2, H / 2);
   for (let i = 0; i < equatorIds.length - 1; i++) {
     connectRailPoints(equatorIds[i], equatorIds[i + 1]);
@@ -636,9 +636,12 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   let syncBannerTimer = 0;
 
   const syncTargets = [
+    { posId: "c_85_0", charge: "BLUE", color: "#38bdf8" },
     { posId: "c_140_0", charge: "BLUE", color: "#38bdf8" },
     { posId: "c_200_6", charge: "RED", color: "#ff4d6d" },
-    { posId: "c_265_9", charge: "YELLOW", color: "#facc15" }
+    { posId: "c_265_9", charge: "YELLOW", color: "#facc15" },
+    { posId: "h_top_R", charge: "RED", color: "#ff4d6d" },
+    { posId: "c_330_0", charge: "YELLOW", color: "#facc15" }
   ];
 
   function checkSynchronization() {
