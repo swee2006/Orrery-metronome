@@ -23,7 +23,14 @@ const overlayStart = document.getElementById("overlay-start");
 const overlayInstructions = document.getElementById("overlay-instructions");
 const overlayLevel = document.getElementById("overlay-level");
 const overlayVictory = document.getElementById("overlay-victory");
+const overlayFailure = document.getElementById("overlay-failure");
 const levelCompleteMsg = document.getElementById("level-complete-msg");
+
+document.getElementById("btn-retry-fail").addEventListener("click", () => {
+  overlayFailure.classList.remove("active");
+  loadLevel(currentLevelIndex);
+  gameState = "playing";
+});
 
 document.getElementById("btn-start").addEventListener("click", startGame);
 document.getElementById("btn-instructions").addEventListener("click", () => {
@@ -1886,6 +1893,7 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     collectedCores = 0;
     totalCores = level.cores.length;
     particles = [];
+    mistakes = 0;
 
     levelBadge.textContent = `LEVEL ${idx + 1}`;
     levelTitleEl.textContent = level.name;
