@@ -148,6 +148,50 @@ window.addEventListener("keyup", (e) => {
 });
 
 // ============================================================
+// Movable Charged Orrery Nodes (Mouse Drag on Rails)
+// ============================================================
+const orreryNodes = [
+  { railRadius: 140, angle: 0.4, r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
+  { railRadius: 200, angle: 2.2, r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
+  { railRadius: 265, angle: 4.1, r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" },
+  { railRadius: 140, angle: 3.5, r: 12, charge: "RED", color: "#ff4d6d", symbol: "-" },
+  { railRadius: 265, angle: 1.0, r: 12, charge: "BLUE", color: "#38bdf8", symbol: "+" },
+  { railRadius: 330, angle: 5.2, r: 12, charge: "YELLOW", color: "#facc15", symbol: "⚡" }
+];
+
+let draggedNode = null;
+
+function getCanvasCoords(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((e.clientX - rect.left) / rect.width) * W,
+    y: ((e.clientY - rect.top) / rect.height) * H
+  };
+}
+
+canvas.addEventListener("mousedown", (e) => {
+  const pos = getCanvasCoords(e);
+  for (const node of orreryNodes) {
+    const nx = W / 2 + Math.cos(node.angle) * node.railRadius;
+    const ny = H / 2 + Math.sin(node.angle) * node.railRadius;
+    if (Math.hypot(pos.x - nx, pos.y - ny) <= node.r + 8) {
+      draggedNode = node;
+      break;
+    }
+  }
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  if (!draggedNode) return;
+  const pos = getCanvasCoords(e);
+  draggedNode.angle = Math.atan2(pos.y - H / 2, pos.x - W / 2);
+});
+
+window.addEventListener("mouseup", () => {
+  draggedNode = null;
+});
+
+// ============================================================
 // Game State & Metronome
 // ============================================================
 let gameState = "start"; // "start" | "playing" | "levelComplete" | "victory"
@@ -760,6 +804,42 @@ function draw() {
     }
     ctx.restore();
   });
+
+  // Movable Charged Nodes on Orrery Rails
+  for (const node of orreryNodes) {
+    const nx = Math.cos(node.angle) * node.railRadius;
+    const ny = Math.sin(node.angle) * node.railRadius;
+
+    ctx.save();
+    ctx.translate(nx, ny);
+
+    // Outer charge glow
+    ctx.fillStyle = node.color;
+    ctx.shadowColor = node.color;
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(0, 0, node.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brass rim
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#d4a853";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Charge symbol inside node
+    ctx.fillStyle = "#070913";
+    ctx.font = "bold 12px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(node.symbol, 0, 1);
+
+    // Clear charge label above node
+    ctx.fillStyle = node.color;
+    ctx.font = "bold 9px sans-serif";
+    ctx.fillText(node.charge, 0, -node.r - 7);
+    ctx.restore();
+  }
   ctx.restore();
 
   if (!level) return;
