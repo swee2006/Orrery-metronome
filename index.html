@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orrery Metronome — 2D Adventure Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <header id="hud">
+      <div class="hud-left">
+        <span id="level-badge">LEVEL 1</span>
+        <span id="level-title">First Tick</span>
+      </div>
+
+      <div class="hud-center">
+        <div id="metronome-bar" title="Metronome Beat">
+          <div class="beat-dot" data-beat="0"></div>
+          <div class="beat-dot" data-beat="1"></div>
+          <div class="beat-dot" data-beat="2"></div>
+          <div class="beat-dot" data-beat="3"></div>
+        </div>
+        <span id="tempo-label">100 BPM</span>
+      </div>
+
+      <div class="hud-right">
+        <div id="cores-counter">
+          <span class="core-icon">✦</span>
+          <span id="cores-text">0 / 3</span>
+        </div>
+        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">↻</button>
+        <button id="btn-mute" class="hud-btn" title="Toggle Sound (M)">🔊</button>
+      </div>
+    </header>
+
+    <main id="canvas-container">
+      <canvas id="gameCanvas" width="900" height="600"></canvas>
+
+      <!-- Title / Start Overlay -->
+      <div id="overlay-start" class="overlay active">
+        <div class="overlay-card">
+          <div class="orrery-emblem">⚙</div>
+          <h1>ORRERY METRONOME</h1>
+          <p class="subtitle">A Clockwork Celestial Adventure Puzzle</p>
+          <div class="controls-grid">
+            <div><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</div>
+            <div><kbd>Space</kbd> Beat Dash</div>
+            <div><kbd>E</kbd> Use Tempo Pedestal</div>
+            <div><kbd>R</kbd> Restart &nbsp;|&nbsp; <kbd>M</kbd> Mute</div>
+          </div>
+          <p class="hint">
+            Bridges, phase gates, and solar beams move to the <strong>Metronome Beat</strong>.
+            Collect all <strong>Starlight Cores (✦)</strong> to unlock the Orrery Portal!
+          </p>
+          <button id="btn-start" class="primary-btn">Enter the Orrery</button>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlay-level" class="overlay">
+        <div class="overlay-card">
+          <h2>CHAMBER ALIGNED</h2>
+          <p id="level-complete-msg">The celestial gears lock into harmony.</p>
+          <button id="btn-next-level" class="primary-btn">Next Chamber</button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div id="overlay-victory" class="overlay">
+        <div class="overlay-card">
+          <div class="orrery-emblem">✦</div>
+          <h2>GRAND ORRERY RESTORED</h2>
+          <p>All celestial chambers beat in perfect resonance.</p>
+          <button id="btn-play-again" class="primary-btn">Play Again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

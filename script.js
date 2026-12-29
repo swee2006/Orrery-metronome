@@ -1,0 +1,829 @@
+// ============================================================
+// ORRERY METRONOME — 2D Adventure Puzzle Game (HTML5 Canvas)
+// ============================================================
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const W = canvas.width;  // 900
+const H = canvas.height; // 600
+
+// HUD Elements
+const levelBadge = document.getElementById("level-badge");
+const levelTitleEl = document.getElementById("level-title");
+const tempoLabel = document.getElementById("tempo-label");
+const coresText = document.getElementById("cores-text");
+const beatDots = Array.from(document.querySelectorAll(".beat-dot"));
+const btnRestart = document.getElementById("btn-restart");
+const btnMute = document.getElementById("btn-mute");
+
+// Overlays
+const overlayStart = document.getElementById("overlay-start");
+const overlayLevel = document.getElementById("overlay-level");
+const overlayVictory = document.getElementById("overlay-victory");
+const levelCompleteMsg = document.getElementById("level-complete-msg");
+
+document.getElementById("btn-start").addEventListener("click", startGame);
+document.getElementById("btn-next-level").addEventListener("click", nextLevel);
+document.getElementById("btn-play-again").addEventListener("click", () => {
+  currentLevelIndex = 0;
+  overlayVictory.classList.remove("active");
+  loadLevel(0);
+  gameState = "playing";
+});
+
+btnRestart.addEventListener("click", () => {
+  if (gameState === "playing") loadLevel(currentLevelIndex);
+});
+btnMute.addEventListener("click", toggleMute);
+
+// ============================================================
+// Web Audio Synthesizer (Clockwork Ticks & Celestial Chimes)
+// ============================================================
+let audioCtx = null;
+let isMuted = false;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  btnMute.textContent = isMuted ? "🔇" : "🔊";
+}
+
+function playTick(accent = false) {
+  if (isMuted || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = accent ? "triangle" : "sine";
+  osc.frequency.setValueAtTime(accent ? 880 : 520, now);
+  osc.frequency.exponentialRampToValueAtTime(accent ? 440 : 260, now + 0.04);
+
+  gain.gain.setValueAtTime(accent ? 0.14 : 0.07, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.055);
+}
+
+function playChime(freq = 660, duration = 0.25) {
+  if (isMuted || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, now);
+  osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + duration);
+
+  gain.gain.setValueAtTime(0.16, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + duration);
+}
+
+function playErrorSound() {
+  if (isMuted || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sawtooth";
+  osc.frequency.setValueAtTime(180, now);
+  osc.frequency.linearRampToValueAtTime(90, now + 0.2);
+
+  gain.gain.setValueAtTime(0.12, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.23);
+}
+
+// ============================================================
+// Input Handling
+// ============================================================
+const keys = {};
+window.addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  keys[k] = true;
+
+  if (k === "r" && gameState === "playing") {
+    loadLevel(currentLevelIndex);
+  }
+  if (k === "m") {
+    toggleMute();
+  }
+  if (k === " " && gameState === "playing") {
+    e.preventDefault();
+    attemptDash();
+  }
+  if (k === "e" && gameState === "playing") {
+    interactPedestal();
+  }
+});
+
+window.addEventListener("keyup", (e) => {
+  keys[e.key.toLowerCase()] = false;
+});
+
+// ============================================================
+// Game State & Metronome
+// ============================================================
+let gameState = "start"; // "start" | "playing" | "levelComplete" | "victory"
+let currentLevelIndex = 0;
+
+let bpm = 100;
+let baseBpm = 100;
+let beatTimer = 0;
+let beatCount = 0;      // Total beats elapsed in level
+let beatPhase = 0;      // 0..3
+let beatPulse = 0;      // 1.0 on beat, decays to 0
+
+let particles = [];
+let stars = Array.from({ length: 85 }, () => ({
+  x: Math.random() * W,
+  y: Math.random() * H,
+  r: Math.random() * 1.6 + 0.4,
+  alpha: Math.random() * 0.6 + 0.2,
+  speed: Math.random() * 0.3 + 0.1
+}));
+
+// Player
+const player = {
+  x: 100,
+  y: 300,
+  r: 13,
+  speed: 215,
+  vx: 0,
+  vy: 0,
+  dashTimer: 0,
+  dashCooldown: 0,
+  dashDirX: 1,
+  dashDirY: 0,
+  invulnTimer: 0
+};
+
+// Level Data Structures
+let level = null;
+let collectedCores = 0;
+let totalCores = 0;
+let tempoSlowTimer = 0; // If > 0, BPM is halved
+
+// ============================================================
+// Level Definitions (4 Handcrafted Chambers)
+// ============================================================
+const LEVELS = [
+  {
+    name: "First Tick",
+    bpm: 96,
+    msg: "You mastered the rhythm of the first chamber.",
+    spawn: { x: 85, y: 300 },
+    portal: { x: 815, y: 300, r: 22 },
+    // Static platforms (solid floor)
+    platforms: [
+      { x: 40, y: 220, w: 150, h: 160 },
+      { x: 350, y: 220, w: 180, h: 160 },
+      { x: 700, y: 220, w: 160, h: 160 },
+      { x: 390, y: 70, w: 100, h: 90 },
+      { x: 390, y: 440, w: 100, h: 90 }
+    ],
+    // Beat-synced bridges: active when (beatPhase in activeBeats)
+    bridges: [
+      { x: 190, y: 265, w: 160, h: 70, activeBeats: [0, 1] },
+      { x: 530, y: 265, w: 170, h: 70, activeBeats: [2, 3] },
+      { x: 415, y: 160, w: 50, h: 60, activeBeats: [0, 1, 2, 3] },
+      { x: 415, y: 380, w: 50, h: 60, activeBeats: [0, 1, 2, 3] }
+    ],
+    cores: [
+      { x: 440, y: 115, collected: false },
+      { x: 440, y: 485, collected: false },
+      { x: 780, y: 250, collected: false }
+    ],
+    beams: [],
+    sentinels: [],
+    pedestals: []
+  },
+  {
+    name: "Solar Pendulum",
+    bpm: 108,
+    msg: "The solar beams bow to your timing.",
+    spawn: { x: 90, y: 500 },
+    portal: { x: 810, y: 100, r: 22 },
+    platforms: [
+      { x: 40, y: 430, w: 160, h: 130 },
+      { x: 320, y: 430, w: 220, h: 130 },
+      { x: 320, y: 230, w: 220, h: 120 },
+      { x: 680, y: 40, w: 180, h: 130 },
+      { x: 680, y: 230, w: 180, h: 120 }
+    ],
+    bridges: [
+      { x: 200, y: 465, w: 120, h: 60, activeBeats: [0, 1] },
+      { x: 395, y: 350, w: 70, h: 80, activeBeats: [2, 3] },
+      { x: 540, y: 260, w: 140, h: 60, activeBeats: [0, 1] },
+      { x: 735, y: 170, w: 70, h: 60, activeBeats: [2, 3] }
+    ],
+    cores: [
+      { x: 430, y: 495, collected: false },
+      { x: 430, y: 290, collected: false },
+      { x: 770, y: 290, collected: false }
+    ],
+    // Solar beams fire on specific beats (warn 1 beat before)
+    beams: [
+      { x1: 350, y1: 430, x2: 350, y2: 560, fireBeats: [0] },
+      { x1: 500, y1: 230, x2: 500, y2: 350, fireBeats: [2] }
+    ],
+    sentinels: [],
+    pedestals: [
+      { x: 120, y: 495, r: 16, label: "SLOW" }
+    ]
+  },
+  {
+    name: "Twin Orbits",
+    bpm: 112,
+    msg: "Even the clockwork sentinels cannot break your stride.",
+    spawn: { x: 85, y: 300 },
+    portal: { x: 815, y: 300, r: 22 },
+    platforms: [
+      { x: 40, y: 230, w: 130, h: 140 },
+      { x: 250, y: 100, w: 400, h: 120 },
+      { x: 250, y: 380, w: 400, h: 120 },
+      { x: 730, y: 230, w: 130, h: 140 }
+    ],
+    bridges: [
+      { x: 170, y: 130, w: 80, h: 130, activeBeats: [0, 1] },
+      { x: 170, y: 340, w: 80, h: 130, activeBeats: [2, 3] },
+      { x: 650, y: 130, w: 80, h: 130, activeBeats: [2, 3] },
+      { x: 650, y: 340, w: 80, h: 130, activeBeats: [0, 1] }
+    ],
+    cores: [
+      { x: 450, y: 160, collected: false },
+      { x: 450, y: 440, collected: false },
+      { x: 795, y: 250, collected: false }
+    ],
+    beams: [
+      { x1: 450, y1: 100, x2: 450, y2: 220, fireBeats: [1] },
+      { x1: 450, y1: 380, x2: 450, y2: 500, fireBeats: [3] }
+    ],
+    sentinels: [
+      { x1: 280, y1: 160, x2: 620, y2: 160, speed: 120, t: 0, dir: 1, r: 12 },
+      { x1: 620, y1: 440, x2: 280, y2: 440, speed: 120, t: 0, dir: 1, r: 12 }
+    ],
+    pedestals: []
+  },
+  {
+    name: "The Grand Orrery",
+    bpm: 120,
+    msg: "All celestial gears are aligned!",
+    spawn: { x: 80, y: 300 },
+    portal: { x: 450, y: 300, r: 24 },
+    platforms: [
+      { x: 35, y: 240, w: 110, h: 120 },
+      { x: 220, y: 80, w: 140, h: 110 },
+      { x: 540, y: 80, w: 140, h: 110 },
+      { x: 220, y: 410, w: 140, h: 110 },
+      { x: 540, y: 410, w: 140, h: 110 },
+      { x: 380, y: 235, w: 140, h: 130 },
+      { x: 755, y: 240, w: 110, h: 120 }
+    ],
+    bridges: [
+      { x: 145, y: 120, w: 75, h: 140, activeBeats: [0, 1] },
+      { x: 145, y: 340, w: 75, h: 140, activeBeats: [2, 3] },
+      { x: 360, y: 110, w: 180, h: 50, activeBeats: [1, 2] },
+      { x: 360, y: 440, w: 180, h: 50, activeBeats: [3, 0] },
+      { x: 680, y: 120, w: 75, h: 140, activeBeats: [2, 3] },
+      { x: 680, y: 340, w: 75, h: 140, activeBeats: [0, 1] },
+      { x: 520, y: 270, w: 235, h: 60, activeBeats: [0, 2] }
+    ],
+    cores: [
+      { x: 290, y: 135, collected: false },
+      { x: 610, y: 135, collected: false },
+      { x: 290, y: 465, collected: false },
+      { x: 810, y: 300, collected: false }
+    ],
+    beams: [
+      { x1: 450, y1: 80, x2: 450, y2: 190, fireBeats: [0] },
+      { x1: 450, y1: 410, x2: 450, y2: 520, fireBeats: [2] }
+    ],
+    sentinels: [
+      { x1: 240, y1: 465, x2: 660, y2: 465, speed: 135, t: 0, dir: 1, r: 12 }
+    ],
+    pedestals: [
+      { x: 90, y: 300, r: 15, label: "SLOW" }
+    ]
+  }
+];
+
+// ============================================================
+// Level Loading & Management
+// ============================================================
+function startGame() {
+  initAudio();
+  overlayStart.classList.remove("active");
+  currentLevelIndex = 0;
+  loadLevel(0);
+  gameState = "playing";
+}
+
+function nextLevel() {
+  overlayLevel.classList.remove("active");
+  currentLevelIndex++;
+  if (currentLevelIndex >= LEVELS.length) {
+    gameState = "victory";
+    overlayVictory.classList.add("active");
+    playChime(880, 0.5);
+  } else {
+    loadLevel(currentLevelIndex);
+    gameState = "playing";
+  }
+}
+
+function loadLevel(idx) {
+  const template = LEVELS[idx];
+  level = JSON.parse(JSON.stringify(template));
+
+  player.x = level.spawn.x;
+  player.y = level.spawn.y;
+  player.vx = 0;
+  player.vy = 0;
+  player.dashTimer = 0;
+  player.dashCooldown = 0;
+  player.invulnTimer = 0.4;
+
+  baseBpm = level.bpm;
+  bpm = baseBpm;
+  tempoSlowTimer = 0;
+  beatTimer = 0;
+  beatCount = 0;
+  beatPhase = 0;
+  beatPulse = 1;
+
+  collectedCores = 0;
+  totalCores = level.cores.length;
+  particles = [];
+
+  levelBadge.textContent = `LEVEL ${idx + 1}`;
+  levelTitleEl.textContent = level.name;
+  updateHud();
+}
+
+function updateHud() {
+  coresText.textContent = `${collectedCores} / ${totalCores}`;
+  tempoLabel.textContent = `${Math.round(bpm)} BPM`;
+  beatDots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === beatPhase);
+    dot.classList.toggle("accent", i === 0);
+  });
+}
+
+// ============================================================
+// Player Actions
+// ============================================================
+function attemptDash() {
+  if (player.dashCooldown > 0 || player.dashTimer > 0) return;
+  let dx = 0;
+  let dy = 0;
+  if (keys["w"] || keys["arrowup"]) dy -= 1;
+  if (keys["s"] || keys["arrowdown"]) dy += 1;
+  if (keys["a"] || keys["arrowleft"]) dx -= 1;
+  if (keys["d"] || keys["arrowright"]) dx += 1;
+
+  if (dx === 0 && dy === 0) {
+    dx = player.dashDirX;
+    dy = player.dashDirY;
+  } else {
+    const len = Math.hypot(dx, dy);
+    dx /= len;
+    dy /= len;
+  }
+
+  player.dashDirX = dx;
+  player.dashDirY = dy;
+  player.dashTimer = 0.16;
+  player.dashCooldown = 0.55;
+  player.invulnTimer = 0.22;
+
+  spawnParticles(player.x, player.y, "#5ce1e6", 10);
+  playChime(520, 0.12);
+}
+
+function interactPedestal() {
+  if (!level || !level.pedestals) return;
+  for (const ped of level.pedestals) {
+    const dist = Math.hypot(player.x - ped.x, player.y - ped.y);
+    if (dist < ped.r + player.r + 18) {
+      tempoSlowTimer = 6.0; // 6 seconds of half-speed metronome
+      bpm = baseBpm * 0.5;
+      spawnParticles(ped.x, ped.y, "#ffb84d", 16);
+      playChime(440, 0.3);
+      updateHud();
+      break;
+    }
+  }
+}
+
+function spawnParticles(x, y, color, count = 8) {
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 110 + 40;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 0.45 + Math.random() * 0.25,
+      maxLife: 0.7,
+      color,
+      r: Math.random() * 3 + 1.5
+    });
+  }
+}
+
+// ============================================================
+// Collision & Floor Checks
+// ============================================================
+function pointInRect(px, py, r) {
+  return px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h;
+}
+
+function isOnSolidGround(px, py) {
+  for (const p of level.platforms) {
+    if (pointInRect(px, py, p)) return true;
+  }
+  for (const b of level.bridges) {
+    if (b.activeBeats.includes(beatPhase) && pointInRect(px, py, b)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function distToSegment(px, py, x1, y1, x2, y2) {
+  const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+  if (l2 === 0) return Math.hypot(px - x1, py - y1);
+  let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+}
+
+function killPlayer() {
+  playErrorSound();
+  spawnParticles(player.x, player.y, "#ff4d6d", 18);
+  loadLevel(currentLevelIndex);
+}
+
+// ============================================================
+// Main Update Loop
+// ============================================================
+function update(dt) {
+  // Update background stars
+  for (const s of stars) {
+    s.y += s.speed * dt * 15;
+    if (s.y > H) {
+      s.y = 0;
+      s.x = Math.random() * W;
+    }
+  }
+
+  // Update particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.life -= dt;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  if (gameState !== "playing") return;
+
+  // Tempo slow timer
+  if (tempoSlowTimer > 0) {
+    tempoSlowTimer -= dt;
+    if (tempoSlowTimer <= 0) {
+      bpm = baseBpm;
+      updateHud();
+    }
+  }
+
+  // Metronome Beat
+  const beatInterval = 60 / bpm;
+  beatTimer += dt;
+  beatPulse = Math.max(0, beatPulse - dt * 3.5);
+
+  if (beatTimer >= beatInterval) {
+    beatTimer -= beatInterval;
+    beatCount++;
+    beatPhase = beatCount % 4;
+    beatPulse = 1.0;
+    playTick(beatPhase === 0);
+    updateHud();
+  }
+
+  // Player timers
+  if (player.dashCooldown > 0) player.dashCooldown -= dt;
+  if (player.invulnTimer > 0) player.invulnTimer -= dt;
+
+  // Player movement
+  if (player.dashTimer > 0) {
+    player.dashTimer -= dt;
+    const dashSpeed = 560;
+    player.x += player.dashDirX * dashSpeed * dt;
+    player.y += player.dashDirY * dashSpeed * dt;
+  } else {
+    let dx = 0;
+    let dy = 0;
+    if (keys["w"] || keys["arrowup"]) dy -= 1;
+    if (keys["s"] || keys["arrowdown"]) dy += 1;
+    if (keys["a"] || keys["arrowleft"]) dx -= 1;
+    if (keys["d"] || keys["arrowright"]) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      dx /= len;
+      dy /= len;
+      player.dashDirX = dx;
+      player.dashDirY = dy;
+    }
+
+    player.x += dx * player.speed * dt;
+    player.y += dy * player.speed * dt;
+  }
+
+  // Keep in bounds
+  player.x = Math.max(player.r, Math.min(W - player.r, player.x));
+  player.y = Math.max(player.r, Math.min(H - player.r, player.y));
+
+  // Check void chasm fall (only if not dashing/invulnerable)
+  if (player.invulnTimer <= 0 && !isOnSolidGround(player.x, player.y)) {
+    killPlayer();
+    return;
+  }
+
+  // Collect Starlight Cores
+  for (const core of level.cores) {
+    if (!core.collected) {
+      const d = Math.hypot(player.x - core.x, player.y - core.y);
+      if (d < player.r + 14) {
+        core.collected = true;
+        collectedCores++;
+        spawnParticles(core.x, core.y, "#5ce1e6", 14);
+        playChime(740 + collectedCores * 80, 0.25);
+        updateHud();
+      }
+    }
+  }
+
+  // Check Solar Beams
+  if (player.invulnTimer <= 0) {
+    for (const beam of level.beams) {
+      if (beam.fireBeats.includes(beatPhase)) {
+        const d = distToSegment(player.x, player.y, beam.x1, beam.y1, beam.x2, beam.y2);
+        if (d < player.r + 6) {
+          killPlayer();
+          return;
+        }
+      }
+    }
+  }
+
+  // Update & Check Sentinels
+  for (const s of level.sentinels) {
+    const totalDist = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+    const step = (s.speed * dt) / totalDist;
+    s.t += step * s.dir;
+    if (s.t >= 1) {
+      s.t = 1;
+      s.dir = -1;
+    } else if (s.t <= 0) {
+      s.t = 0;
+      s.dir = 1;
+    }
+    const sx = s.x1 + (s.x2 - s.x1) * s.t;
+    const sy = s.y1 + (s.y2 - s.y1) * s.t;
+
+    if (player.invulnTimer <= 0 && Math.hypot(player.x - sx, player.y - sy) < player.r + s.r) {
+      killPlayer();
+      return;
+    }
+  }
+
+  // Check Portal Exit
+  if (collectedCores >= totalCores) {
+    const dPortal = Math.hypot(player.x - level.portal.x, player.y - level.portal.y);
+    if (dPortal < player.r + level.portal.r) {
+      gameState = "levelComplete";
+      levelCompleteMsg.textContent = level.msg;
+      overlayLevel.classList.add("active");
+      playChime(880, 0.4);
+    }
+  }
+}
+
+// ============================================================
+// Rendering
+// ============================================================
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Starfield
+  for (const s of stars) {
+    ctx.fillStyle = `rgba(238, 242, 255, ${s.alpha})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Decorative Orrery Rings in Background
+  const time = performance.now() * 0.0003;
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.strokeStyle = `rgba(212, 168, 83, ${0.08 + beatPulse * 0.06})`;
+  ctx.lineWidth = 1.5;
+  [140, 230, 330].forEach((radius, idx) => {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    const angle = time * (idx % 2 === 0 ? 1 : -1.3) + idx;
+    ctx.fillStyle = "rgba(212, 168, 83, 0.25)";
+    ctx.beginPath();
+    ctx.arc(Math.cos(angle) * radius, Math.sin(angle) * radius, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
+
+  if (!level) return;
+
+  // 3. Platforms
+  for (const p of level.platforms) {
+    ctx.fillStyle = "#151c38";
+    ctx.strokeStyle = "#7a5f2c";
+    ctx.lineWidth = 2;
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.strokeRect(p.x, p.y, p.w, p.h);
+  }
+
+  // 4. Beat-Synced Bridges
+  for (const b of level.bridges) {
+    const active = b.activeBeats.includes(beatPhase);
+    if (active) {
+      ctx.fillStyle = "rgba(92, 225, 230, 0.18)";
+      ctx.strokeStyle = "#5ce1e6";
+      ctx.lineWidth = 2;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+    } else {
+      ctx.strokeStyle = "rgba(92, 225, 230, 0.2)";
+      ctx.setLineDash([5, 5]);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      ctx.setLineDash([]);
+    }
+  }
+
+  // 5. Tempo Pedestals
+  for (const ped of level.pedestals) {
+    ctx.save();
+    ctx.fillStyle = tempoSlowTimer > 0 ? "#ffb84d" : "#252f54";
+    ctx.strokeStyle = "#ffb84d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(ped.x, ped.y, ped.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#eef2ff";
+    ctx.font = "bold 10px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("E", ped.x, ped.y + 4);
+    ctx.restore();
+  }
+
+  // 6. Solar Beams
+  for (const beam of level.beams) {
+    const firing = beam.fireBeats.includes(beatPhase);
+    const warning = beam.fireBeats.includes((beatPhase + 1) % 4);
+    if (firing) {
+      ctx.strokeStyle = "#ff4d6d";
+      ctx.lineWidth = 8;
+      ctx.shadowColor = "#ff4d6d";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(beam.x1, beam.y1);
+      ctx.lineTo(beam.x2, beam.y2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    } else if (warning) {
+      ctx.strokeStyle = "rgba(255, 77, 109, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(beam.x1, beam.y1);
+      ctx.lineTo(beam.x2, beam.y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  // 7. Starlight Cores
+  for (const core of level.cores) {
+    if (core.collected) continue;
+    const pulse = 1 + Math.sin(performance.now() * 0.006) * 0.15;
+    ctx.save();
+    ctx.translate(core.x, core.y);
+    ctx.scale(pulse, pulse);
+    ctx.fillStyle = "#5ce1e6";
+    ctx.shadowColor = "#5ce1e6";
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(0, -11);
+    ctx.lineTo(8, 0);
+    ctx.lineTo(0, 11);
+    ctx.lineTo(-8, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // 8. Portal Exit
+  const portalOpen = collectedCores >= totalCores;
+  ctx.save();
+  ctx.translate(level.portal.x, level.portal.y);
+  ctx.strokeStyle = portalOpen ? "#d4a853" : "#3a456b";
+  ctx.lineWidth = 3;
+  if (portalOpen) {
+    ctx.shadowColor = "#d4a853";
+    ctx.shadowBlur = 18;
+  }
+  ctx.beginPath();
+  ctx.arc(0, 0, level.portal.r, 0, Math.PI * 2);
+  ctx.stroke();
+
+  if (portalOpen) {
+    ctx.fillStyle = "rgba(212, 168, 83, 0.25)";
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // 9. Clockwork Sentinels
+  for (const s of level.sentinels) {
+    const sx = s.x1 + (s.x2 - s.x1) * s.t;
+    const sy = s.y1 + (s.y2 - s.y1) * s.t;
+    ctx.fillStyle = "#ff4d6d";
+    ctx.strokeStyle = "#ffb84d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // 10. Player
+  ctx.save();
+  ctx.translate(player.x, player.y);
+  ctx.fillStyle = player.dashTimer > 0 ? "#5ce1e6" : "#eef2ff";
+  ctx.strokeStyle = "#d4a853";
+  ctx.lineWidth = 2.5;
+  ctx.shadowColor = "#5ce1e6";
+  ctx.shadowBlur = player.dashTimer > 0 ? 16 : 8;
+  ctx.beginPath();
+  ctx.arc(0, 0, player.r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // 11. Particles
+  for (const p of particles) {
+    ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ============================================================
+// Game Loop
+// ============================================================
+let lastTime = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
