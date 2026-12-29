@@ -3136,8 +3136,8 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
-    // Check Portal Exit
-    if (collectedCores >= totalCores) {
+    // Check Portal Exit (requires all cores AND orrery node synchronization)
+    if (collectedCores >= totalCores && isSynced) {
       const dPortal = Math.hypot(player.x - level.portal.x, player.y - level.portal.y);
       if (dPortal < player.r + level.portal.r) {
         gameState = "levelComplete";
@@ -4001,8 +4001,8 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
-    // 8. Portal Exit
-    const portalOpen = collectedCores >= totalCores;
+    // 8. Celestial Gateway (Portal Exit)
+    const portalOpen = collectedCores >= totalCores && isSynced;
     ctx.save();
     ctx.translate(level.portal.x, level.portal.y);
     ctx.strokeStyle = portalOpen ? "#d4a853" : "#3a456b";
