@@ -766,10 +766,21 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
+  let mistakes = 0;
+  const MAX_MISTAKES = 3;
+
   function showWarning(msg) {
     warningMessage = msg;
     warningTimer = 2.0;
     playErrorSound();
+    if (gameState === "playing") {
+      mistakes++;
+      if (mistakes >= MAX_MISTAKES) {
+        gameState = "failed";
+        overlayFailure.classList.add("active");
+      }
+    }
+  }
     // 13. Synchronization Success Banner
     if (syncBannerTimer > 0) {
       ctx.save();
