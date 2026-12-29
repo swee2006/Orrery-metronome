@@ -416,7 +416,19 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ],
       beams: [],
       sentinels: [],
-      pedestals: []
+      pedestals: [],
+      movingPlatforms: [
+        // 2-beat rhythmic shuttle between center-left and center-right
+        {
+          x: 240, y: 120, w: 90, h: 65,
+          pattern: [
+            { x: 240, y: 120 },
+            { x: 240, y: 120 },
+            { x: 560, y: 120 },
+            { x: 560, y: 120 }
+          ]
+        }
+      ]
     },
     {
       name: "Solar Pendulum",
@@ -450,6 +462,18 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       sentinels: [],
       pedestals: [
         { x: 120, y: 495, r: 16, label: "SLOW" }
+      ],
+      movingPlatforms: [
+        // 4-beat square loop in upper-left void
+        {
+          x: 160, y: 160, w: 95, h: 65,
+          pattern: [
+            { x: 160, y: 160 },
+            { x: 220, y: 160 },
+            { x: 220, y: 240 },
+            { x: 160, y: 240 }
+          ]
+        }
       ]
     },
     {
@@ -664,6 +688,11 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     for (const p of level.platforms) {
       if (pointInRect(px, py, p)) return true;
     }
+    if (level.movingPlatforms) {
+      for (const mp of level.movingPlatforms) {
+        if (pointInRect(px, py, mp)) return true;
+      }
+    }
     for (const b of level.bridges) {
       if (b.activeBeats.includes(beatPhase) && pointInRect(px, py, b)) {
         return true;
@@ -742,6 +771,23 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       beatPulse = 1.0;
       playTick(beatPhase === 0);
       updateHud();
+    }
+
+    // Update moving platforms according to the metronome beat
+    if (level.movingPlatforms) {
+      for (const mp of level.movingPlatforms) {
+        const target = mp.pattern[beatPhase % mp.pattern.length];
+        const prevX = mp.x;
+        const prevY = mp.y;
+        mp.x += (target.x - mp.x) * Math.min(1, dt * 10);
+        mp.y += (target.y - mp.y) * Math.min(1, dt * 10);
+
+        // Carry player if standing on this moving platform
+        if (pointInRect(player.x, player.y, mp)) {
+          player.x += mp.x - prevX;
+          player.y += mp.y - prevY;
+        }
+      }
     }
 
     // Player timers
@@ -1054,6 +1100,17 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.lineWidth = 2;
       ctx.fillRect(p.x, p.y, p.w, p.h);
       ctx.strokeRect(p.x, p.y, p.w, p.h);
+    }
+
+    // 3b. Rhythmic Moving Platforms
+    if (level.movingPlatforms) {
+      for (const mp of level.movingPlatforms) {
+        ctx.fillStyle = "rgba(212, 168, 83, 0.16)";
+        ctx.strokeStyle = "#d4a853";
+        ctx.lineWidth = 2;
+        ctx.fillRect(mp.x, mp.y, mp.w, mp.h);
+        ctx.strokeRect(mp.x, mp.y, mp.w, mp.h);
+      }
     }
 
     // 4. Beat-Synced Bridges
