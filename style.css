@@ -17,14 +17,17 @@
 }
 
 body {
-  background: radial-gradient(circle at center, #111833 0%, var(--bg-deep) 75%);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(92, 225, 230, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(212, 168, 83, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at center, #111833 0%, var(--bg-deep) 78%);
   color: var(--text-main);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
   user-select: none;
 }
 
@@ -41,13 +44,15 @@ body {
   width: 900px;
   max-width: 96vw;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  background: rgba(14, 19, 38, 0.9);
+  gap: 8px;
+  background: rgba(14, 19, 38, 0.92);
   border: 1px solid var(--brass-dim);
   border-radius: 10px;
   padding: 8px 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 
 .hud-left,
@@ -151,7 +156,7 @@ body {
 #canvas-container {
   position: relative;
   width: 900px;
-  height: 600px;
+  aspect-ratio: 3 / 2;
   max-width: 96vw;
   max-height: 78vh;
   border-radius: 12px;
@@ -298,6 +303,16 @@ kbd {
   box-shadow: 0 6px 20px rgba(212, 168, 83, 0.4);
 }
 
-.primary-btn:active {
-  transform: translateY(0);
+@media (max-width: 700px) {
+  #hud {
+    justify-content: center;
+    padding: 8px 10px;
+  }
+  .overlay-card {
+    padding: 22px 20px;
+    max-width: 92vw;
+  }
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
 }
