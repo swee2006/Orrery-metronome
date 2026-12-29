@@ -2659,6 +2659,14 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       beatCount++;
       beatPhase = beatCount % 4;
       beatPulse = 1.0;
+
+      // Dynamic tempo shifts every 8 beats (unless a Tempo Pedestal slow is active)
+      if (tempoSlowTimer <= 0 && beatCount > 0 && beatCount % 8 === 0) {
+        const multipliers = [1.0, 1.25, 0.75];
+        const mult = multipliers[(beatCount / 8) % multipliers.length];
+        bpm = Math.round(baseBpm * mult);
+      }
+
       playTick(beatPhase === 0);
       updateHud();
       // 13. Synchronization Success Banner
