@@ -19,11 +19,20 @@ const btnMute = document.getElementById("btn-mute");
 
 // Overlays
 const overlayStart = document.getElementById("overlay-start");
+const overlayInstructions = document.getElementById("overlay-instructions");
 const overlayLevel = document.getElementById("overlay-level");
 const overlayVictory = document.getElementById("overlay-victory");
 const levelCompleteMsg = document.getElementById("level-complete-msg");
 
 document.getElementById("btn-start").addEventListener("click", startGame);
+document.getElementById("btn-instructions").addEventListener("click", () => {
+  overlayStart.classList.remove("active");
+  overlayInstructions.classList.add("active");
+});
+document.getElementById("btn-close-instructions").addEventListener("click", () => {
+  overlayInstructions.classList.remove("active");
+  overlayStart.classList.add("active");
+});
 document.getElementById("btn-next-level").addEventListener("click", nextLevel);
 document.getElementById("btn-play-again").addEventListener("click", () => {
   currentLevelIndex = 0;
@@ -636,30 +645,56 @@ function update(dt) {
 function draw() {
   ctx.clearRect(0, 0, W, H);
 
-  // 1. Starfield
+  // 1. Glowing Twinkling Starfield
+  const nowSec = performance.now() * 0.002;
   for (const s of stars) {
-    ctx.fillStyle = `rgba(238, 242, 255, ${s.alpha})`;
+    const twinkle = 0.65 + 0.35 * Math.sin(nowSec + s.x);
+    ctx.fillStyle = `rgba(238, 242, 255, ${s.alpha * twinkle})`;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  // 2. Decorative Orrery Rings in Background
+  // 2. Celestial Planets & Golden Brass Orrery Rings
   const time = performance.now() * 0.0003;
   ctx.save();
   ctx.translate(W / 2, H / 2);
-  ctx.strokeStyle = `rgba(212, 168, 83, ${0.08 + beatPulse * 0.06})`;
+  ctx.strokeStyle = `rgba(212, 168, 83, ${0.12 + beatPulse * 0.08})`;
   ctx.lineWidth = 1.5;
-  [140, 230, 330].forEach((radius, idx) => {
+
+  const planets = [
+    { radius: 140, size: 7, color: "#5ce1e6", ring: false, speed: 1.0 },
+    { radius: 230, size: 11, color: "#d4a853", ring: true, speed: -0.7 },
+    { radius: 330, size: 9, color: "#ffb84d", ring: false, speed: 0.45 }
+  ];
+
+  planets.forEach((p, idx) => {
     ctx.beginPath();
-    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    const angle = time * (idx % 2 === 0 ? 1 : -1.3) + idx;
-    ctx.fillStyle = "rgba(212, 168, 83, 0.25)";
+    const angle = time * p.speed + idx * 2.1;
+    const px = Math.cos(angle) * p.radius;
+    const py = Math.sin(angle) * p.radius;
+
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.fillStyle = p.color;
+    ctx.shadowColor = p.color;
+    ctx.shadowBlur = 12;
+    ctx.globalAlpha = 0.45;
     ctx.beginPath();
-    ctx.arc(Math.cos(angle) * radius, Math.sin(angle) * radius, 4, 0, Math.PI * 2);
+    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
     ctx.fill();
+
+    if (p.ring) {
+      ctx.strokeStyle = "#d4a853";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size * 1.9, p.size * 0.65, 0.4, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
   });
   ctx.restore();
 

@@ -29,7 +29,7 @@
           <span class="core-icon">✦</span>
           <span id="cores-text">0 / 3</span>
         </div>
-        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">↻</button>
+        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">↻ Restart</button>
         <button id="btn-mute" class="hud-btn" title="Toggle Sound (M)">🔊</button>
       </div>
     </header>
@@ -53,7 +53,26 @@
             Bridges, phase gates, and solar beams move to the <strong>Metronome Beat</strong>.
             Collect all <strong>Starlight Cores (✦)</strong> to unlock the Orrery Portal!
           </p>
-          <button id="btn-start" class="primary-btn">Enter the Orrery</button>
+          <div class="btn-row">
+            <button id="btn-start" class="primary-btn">Start Game</button>
+            <button id="btn-instructions" class="secondary-btn">Instructions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions Overlay -->
+      <div id="overlay-instructions" class="overlay">
+        <div class="overlay-card">
+          <div class="orrery-emblem">✦</div>
+          <h2>HOW TO PLAY</h2>
+          <p class="hint">
+            1. Move your Clockwork Keeper with <strong>WASD</strong> or <strong>Arrow Keys</strong>.<br />
+            2. Watch the <strong>Metronome Bar</strong> at the top — bridges and solar beams pulse on the beat.<br />
+            3. Press <strong>Space</strong> to <strong>Beat Dash</strong> across gaps or through beams.<br />
+            4. Press <strong>E</strong> near golden <strong>Tempo Pedestals</strong> to halve the beat speed.<br />
+            5. Collect all <strong>Starlight Cores (✦)</strong> to open the golden Orrery Portal!
+          </p>
+          <button id="btn-close-instructions" class="primary-btn">Back</button>
         </div>
       </div>
 
