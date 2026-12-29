@@ -1403,6 +1403,29 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
   // ============================================================
   const LEVELS = [
     {
+      name: "Tutorial: First Alignment",
+      bpm: 84,
+      msg: "Tutorial complete! You learned basic sliding and metronome alignment.",
+      spawn: { x: 120, y: 300 },
+      portal: { x: 780, y: 300, r: 22 },
+      platforms: [
+        { x: 60, y: 230, w: 160, h: 140 },
+        { x: 370, y: 230, w: 160, h: 140 },
+        { x: 680, y: 230, w: 160, h: 140 }
+      ],
+      bridges: [
+        { x: 220, y: 265, w: 150, h: 70, activeBeats: [0, 1] },
+        { x: 530, y: 265, w: 150, h: 70, activeBeats: [2, 3] }
+      ],
+      cores: [
+        { x: 450, y: 300, collected: false }
+      ],
+      beams: [],
+      sentinels: [],
+      pedestals: [],
+      movingPlatforms: []
+    },
+    {
       name: "First Tick",
       bpm: 96,
       msg: "You mastered the rhythm of the first chamber.",
