@@ -644,11 +644,22 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     { posId: "c_330_0", charge: "YELLOW", color: "#facc15" }
   ];
 
+  function isWithinBeatWindow() {
+    const beatInterval = 60 / bpm;
+    const progress = beatTimer / beatInterval;
+    return progress <= 0.35 || progress >= 0.75;
+  }
+
   function checkSynchronization() {
     const nowSynced = syncTargets.every((target) =>
       orreryNodes.some((n) => n.posId === target.posId && n.charge === target.charge)
     );
     if (nowSynced && !isSynced) {
+      if (!isWithinBeatWindow()) {
+        showWarning("TIMING: Complete the final alignment ON the metronome beat!");
+        return;
+      }
+      isSynced = true;
       isSynced = true;
       syncBannerTimer = 2.8;
       playChime(880, 0.45);
