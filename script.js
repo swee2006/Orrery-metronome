@@ -824,7 +824,30 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
+  const planetaryArms = [
+    { angle: 0.5, speed: 0.38, length: 335 },
+    { angle: 3.6, speed: -0.26, length: 335 }
+  ];
+
+  function isPositionBlockedByArm(posId) {
+    const pt = railGraph[posId];
+    const dx = pt.x - W / 2;
+    const dy = pt.y - H / 2;
+    if (Math.hypot(dx, dy) < 30) return false;
+    const posAngle = Math.atan2(dy, dx);
+    for (const arm of planetaryArms) {
+      let diff = Math.abs(posAngle - arm.angle) % (Math.PI * 2);
+      if (diff > Math.PI) diff = Math.PI * 2 - diff;
+      if (diff < 0.18) return true;
+    }
+    return false;
+  }
+
   function canMoveNodeTo(movingNode, targetPosId) {
+    if (isPositionBlockedByArm(targetPosId)) {
+      showWarning("BLOCKED: Planetary arm is sweeping this position!");
+      return false;
+    }
     for (const other of orreryNodes) {
       if (other === movingNode) continue;
       if (other.posId === targetPosId) {
@@ -2511,6 +2534,11 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
     }
   }
 
+  // Rotate planetary arms in opposite directions
+  for (const arm of planetaryArms) {
+    arm.angle = (arm.angle + arm.speed * dt) % (Math.PI * 2);
+  }
+
   // Smoothly interpolate movable orrery nodes along connected rail positions
     for (const node of orreryNodes) {
       node.x += (node.targetX - node.x) * Math.min(1, dt * 14);
@@ -3513,6 +3541,24 @@ const railGraph = {}; // id -> { id, x, y, neighbors: [] }
       ctx.restore();
     }
   });
+
+    // Rotating Planetary Arms
+    for (const arm of planetaryArms) {
+      ctx.save();
+      ctx.rotate(arm.angle);
+      ctx.strokeStyle = "rgba(212, 168, 83, 0.45)";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(42, 0);
+      ctx.lineTo(arm.length, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffb84d";
+      ctx.beginPath();
+      ctx.arc(arm.length, 0, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
     // Target Sync Sockets on Rails
     for (const t of syncTargets) {
