@@ -24,7 +24,55 @@ const overlayInstructions = document.getElementById("overlay-instructions");
 const overlayLevel = document.getElementById("overlay-level");
 const overlayVictory = document.getElementById("overlay-victory");
 const overlayFailure = document.getElementById("overlay-failure");
+const overlayPause = document.getElementById("overlay-pause");
 const levelCompleteMsg = document.getElementById("level-complete-msg");
+
+function togglePause() {
+  if (gameState === "playing") {
+    gameState = "paused";
+    overlayPause.classList.add("active");
+  } else if (gameState === "paused") {
+    gameState = "playing";
+    overlayPause.classList.remove("active");
+  }
+}
+
+function resetFullGame() {
+  overlayPause.classList.remove("active");
+  overlayFailure.classList.remove("active");
+  overlayLevel.classList.remove("active");
+  overlayVictory.classList.remove("active");
+
+  score = 0;
+  currentLevelIndex = 0;
+  isSynced = false;
+  syncBannerTimer = 0;
+  warningTimer = 0;
+  mistakes = 0;
+
+  // Reset planetary arms
+  planetaryArms[0].angle = 0.5;
+  planetaryArms[1].angle = 3.6;
+
+  // Reset all orrery nodes to initial rail positions
+  const initialPositions = ["c_140_1", "c_200_4", "c_265_8", "h_top_L", "h_bot_R", "c_330_10"];
+  orreryNodes.forEach((node, idx) => {
+    const posId = initialPositions[idx % initialPositions.length];
+    const pt = railGraph[posId];
+    node.posId = posId;
+    node.x = pt.x;
+    node.y = pt.y;
+    node.targetX = pt.x;
+    node.targetY = pt.y;
+  });
+
+  loadLevel(0);
+  gameState = "playing";
+}
+
+document.getElementById("btn-pause").addEventListener("click", togglePause);
+document.getElementById("btn-resume").addEventListener("click", togglePause);
+document.getElementById("btn-pause-restart").addEventListener("click", resetFullGame);
 
 document.getElementById("btn-retry-fail").addEventListener("click", () => {
   overlayFailure.classList.remove("active");
@@ -50,7 +98,7 @@ document.getElementById("btn-play-again").addEventListener("click", () => {
 });
 
 btnRestart.addEventListener("click", () => {
-  if (gameState === "playing") loadLevel(currentLevelIndex);
+  resetFullGame();
 });
 btnMute.addEventListener("click", toggleMute);
 

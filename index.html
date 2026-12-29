@@ -33,7 +33,8 @@
           <span class="core-icon">✦</span>
           <span id="cores-text">0 / 3</span>
         </div>
-        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">↻ Restart</button>
+        <button id="btn-pause" class="hud-btn" title="Pause / Resume (P)">⏸ Pause</button>
+        <button id="btn-restart" class="hud-btn" title="Full Restart (R)">↻ Restart</button>
         <button id="btn-mute" class="hud-btn" title="Toggle Sound (M)">🔊</button>
       </div>
     </header>
@@ -109,6 +110,19 @@
           <h2 style="color: #ff4d6d;">SYNCHRONIZATION FAILED</h2>
           <p id="failure-msg">Too many alignment mistakes or missed beat windows.</p>
           <button id="btn-retry-fail" class="primary-btn">Retry Chamber</button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay">
+        <div class="overlay-card">
+          <div class="orrery-emblem">⏸</div>
+          <h2>ORRERY PAUSED</h2>
+          <p>The celestial clockwork rests in suspension.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="primary-btn">Resume</button>
+            <button id="btn-pause-restart" class="secondary-btn">Restart All</button>
+          </div>
         </div>
       </div>
     </main>
